@@ -1,0 +1,31 @@
+# Local VS Code settings
+.vscode/
+
+# Build directories
+build/
+cmake-build-*/
+
+# Compiled C++ files
+*.o
+*.obj
+*.exe
+*.out
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.dSYM/
+
+# Executables built without an extension
+/EngineCPP/main
+/EngineCPP/a.out
+
+# macOS / Windows files
+.DS_Store
+Thumbs.db
+
+# Temporary editor files
+*.swp
+*.swo
+*~
