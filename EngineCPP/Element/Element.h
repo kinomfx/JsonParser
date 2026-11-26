@@ -10,6 +10,7 @@ using namespace std ;
 class Element{
 public : 
     string virtual ToString() = 0 ;
+    ~Element() = default ;
 };
 class Boolean : public Element{
 public : 
@@ -25,13 +26,13 @@ public :
 
 class Array : public Element{
 public : 
-    vector<Element*> vec ; 
-    Array(vector<Element*>& vec){
+    std::vector<std::unique_ptr<Element>> vec;
+    Array(std::vector<std::unique_ptr<Element>>& vec){
         this->vec = vec ; 
     }
     string ToString(){
         string result = "Array : [";
-        for(auto ele : vec){
+        for(const auto& ele : vec){
             result+= ele->ToString()+",";
         }
         result+= "]";
