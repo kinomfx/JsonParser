@@ -9,7 +9,7 @@ using namespace std ;
 
 class Element{
 public : 
-    string virtual ToString() = 0 ;
+    virtual string ToString() = 0 ;
     ~Element() = default ;
 };
 class Boolean : public Element{
@@ -26,8 +26,8 @@ public :
 
 class Array : public Element{
 public : 
-    std::vector<std::unique_ptr<Element>> vec;
-    Array(std::vector<std::unique_ptr<Element>>& vec){
+    std::vector<Element*> vec;
+    Array(std::vector<Element*>& vec){
         this->vec = vec ; 
     }
     string ToString(){
@@ -61,5 +61,38 @@ public :
         return str ; 
     }
 };
+
+class JsonElement : public Element {
+public : 
+    Element* Key  ; 
+    Element* Value ; 
+    JsonElement(Element* Key , Element* Value){
+        this->Key = Key ; 
+        this->Value = Value ; 
+    }
+    string ToString(){
+        return Key->ToString() + " : " + Value->ToString() ;
+    }
+};
+
+class Json : public Element {
+public :   
+    vector<JsonElement*> elements ;
+    Json(vector<JsonElement*> elements){
+        this->elements = elements ; 
+    }
+    string ToString(){
+        string result = "Json : {";
+        for(auto ele : elements){
+            result+= ele->ToString()+",";
+        }
+        result+= "}";
+        return result ;
+    }
+    void addElement(JsonElement* element){
+        elements.push_back(element) ; 
+    }
+};
+
 
 #endif
